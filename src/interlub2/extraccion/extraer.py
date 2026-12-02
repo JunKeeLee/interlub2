@@ -37,8 +37,12 @@ Reglas por campo:
 6. Si el producto es una grasa, cualquier viscosidad cinemática a 40 °C va en viscosidad_aceite_base_40c, aunque no diga 'aceite base'. En grasas, viscosidad_40c va en null.
 7. penetracion: solo la penetración trabajada (60 golpes) a 25 °C.
 8. viscosidad_100c: la viscosidad cinemática a 100 °C que reporte la ficha. En grasas es la del aceite base y SÍ se llena (la regla 6 solo aplica a 40 °C).
-9. familia: deduce el tipo de producto a partir de todo el documento (por ejemplo 'Grasa' o 'Aceite'), aunque no aparezca como propiedad en una tabla. En ese caso pon nombre_pdf = 'inferido del documento'.
-10. grado_iso_vg: el 'Grado de Viscosidad ISO' va SIEMPRE en grado_iso_vg, aunque su nombre diga 'Aceite Base Equivalente'. aceite_base es el TIPO de aceite base (mineral, sintético, éster, refinado...) y nunca es un número.
+9. familia: deduce el tipo de producto a partir de todo el documento, aunque no aparezca como propiedad en una tabla. Escribe SOLO la categoría general en una palabra ('Grasa', 'Aceite', 'Pasta'...), nunca una descripción. En ese caso pon nombre_pdf = 'inferido del documento'.
+10. grado_iso_vg: el grado de viscosidad ISO ('Grado de Viscosidad ISO', 'ISO Viscosity Grade', 'ISO VG', 'Base Oil Equivalent') va SIEMPRE en grado_iso_vg. Si un valor dice 'ISO VG' seguido de un número, va en grado_iso_vg y nunca en viscosidad_aceite_base_40c. aceite_base es el TIPO de aceite base (mineral, sintético, éster, refinado...) y nunca es un número: si la ficha no dice el tipo, aceite_base va en null.Un valor como 'ISO VG 100' es un grado, no una viscosidad medida: viscosidad_aceite_base_40c solo lleva una viscosidad en cSt o mm²/s; si la ficha solo da el grado ISO, viscosidad_aceite_base_40c va en null.
+11. estabilidad_mecanica: solo si la ficha reporta explícitamente un porcentaje de cambio o de estabilidad. La penetración medida tras 10,000 o 100,000 golpes NO va aquí: si es lo único que hay, estabilidad_mecanica va en null.
+12. soldadura_4bolas: solo el punto o carga de soldadura (weld point / weld load). Un resultado 'pasa' en una prueba hecha a una carga fija NO es un punto de soldadura: en ese caso, null.
+13. espesante: solo el tipo de espesante, sin su porcentaje.
+14. registro_nsf: si en cualquier parte del documento (texto, viñetas o logotipos) se menciona un registro NSF o una categoría como H1, H2 o HT1, cópiala aunque no esté en una tabla.
 """
 
 # ======== Extracción ========
