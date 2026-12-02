@@ -1,10 +1,15 @@
 """
 Módulo de extracción de fichas técnicas de lubricantes.
 
-Expone una sola función pública, extraer_ficha(pdf), que encadena:
-    pdf_a_texto -> extraer -> normalizar
+Uso:
+    from interlub2.extraccion import extraer_ficha, ficha_a_dataframe
 
-Recibe el PDF que sube el usuario y regresa una lista de productos
-(uno por grado) con sus valores limpios y banderas, en el formato
-definido en esquema.py.
+    ficha = extraer_ficha("ficha.pdf")   # o los bytes del PDF (Streamlit)
+    df = ficha_a_dataframe(ficha)        # una fila por producto/grado
+
+Ver README.md de esta carpeta para el formato de salida.
 """
+
+from interlub2.extraccion.extraer import extraer_ficha, ficha_a_dataframe
+
+__all__ = ["extraer_ficha", "ficha_a_dataframe"]
