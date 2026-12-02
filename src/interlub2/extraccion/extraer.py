@@ -1,27 +1,25 @@
 """
-Encuentra los atributos técnicos en el texto de una ficha.
+Extracción de fichas técnicas con Gemini.
 
-Va a contener:
-- La carga de mapeo_atributos.csv (nombres de atributos tal como
-  aparecen en los PDFs -> nombre estándar de la plantilla).
-- La búsqueda de esos nombres en el texto y las tablas, tomando el
-  valor que aparece junto a cada uno.
-- La detección de fichas con varios grados (p. ej. NLGI 00, 0, 1, 2)
-  para generar un producto por cada grado.
-- La extracción del nombre y la marca del producto.
+- extraer_ficha(): manda el PDF a Gemini con INSTRUCCION y el esquema
+  Ficha, y regresa los productos con sus valores tal como aparecen en
+  el PDF (sin limpiar ni convertir).
+- ficha_a_dataframe(): convierte una Ficha en una tabla con una fila
+  por producto y las columnas de Interlub (COLUMNAS_INTERLUB).
 
-Regresa una lista de productos con sus valores CRUDOS, tal como
-vienen en el PDF. No limpia ni convierte nada.
+Las reglas de INSTRUCCION están numeradas; cada una corrige un error
+real que se observó al probar con las fichas de la competencia.
 """
 
 from pathlib import Path
+
+import pandas as pd
 
 from dotenv import find_dotenv, load_dotenv
 from google import genai
 from google.genai import types
 
-from interlub2.extraccion.esquema import Ficha
-
+from interlub2.extraccion.esquema import COLUMNAS_INTERLUB, Ficha
 
 # ======== Configuración ========
 MODELO = "gemini-3.5-flash-lite"
@@ -79,3 +77,28 @@ def extraer_ficha(fuente: str | Path | bytes) -> Ficha:
         )
 
     return response.parsed
+
+# ======== De Ficha a tabla ========
+def ficha_a_dataframe(ficha: Ficha) -> pd.DataFrame:
+    """
+    Convierte una Ficha en un DataFrame con una fila por producto.
+
+    Cada celda trae solo el valor_pdf (o None si el campo vino vacío).
+    Las columnas llevan los nombres de Interlub, en el orden de COLUMNAS_INTERLUB.
+    """
+    filas = []
+    for producto in ficha.productos:
+        fila = {}
+        for campo, valor in producto.model_dump().items():
+            if campo == "nombre_lubricante":
+                fila[campo] = valor
+            elif valor is None:
+                fila[campo] = None
+            else:
+                fila[campo] = valor["valor_pdf"]
+        filas.append(fila)
+
+    df = pd.DataFrame(filas)
+    df = df[list(COLUMNAS_INTERLUB)]  # orden del diccionario
+    df = df.rename(columns=COLUMNAS_INTERLUB)  # nombres de Interlub
+    return df
