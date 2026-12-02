@@ -51,32 +51,27 @@ class Producto(BaseModel):
     )
 
     familia: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Tipo de producto: 'Grasa' si es una grasa lubricante, 'Aceite' si es "
             "un aceite, u otro tipo que indique la ficha"
         ),
     )
     aceite_base: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Base oil / aceite base: tipo de aceite base (mineral, sintético, PAO, "
             "éster, white oil...). Solo si la ficha lo menciona"
         ),
     )
     espesante: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Thickener / espesante: tipo de espesante (complejo de litio, sulfonato "
             "de calcio, bentonita...)"
         ),
     )
     grado_iso_vg: ValorExtraido | None = Field(
-        default=None,
         description="ISO viscosity grade / grado de viscosidad ISO (ISO VG), p. ej. 100, 220, 460",
     )
     viscosidad_40c: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Kinematic viscosity at 40 °C / viscosidad cinemática a 40 °C del "
             "PRODUCTO, en cSt o mm²/s. Solo para aceites. En grasas déjalo vacío: "
@@ -84,34 +79,27 @@ class Producto(BaseModel):
         ),
     )
     viscosidad_100c: ValorExtraido | None = Field(
-        default=None,
         description="Kinematic viscosity at 100 °C / viscosidad cinemática a 100 °C, en cSt o mm²/s",
     )
     indice_viscosidad: ValorExtraido | None = Field(
-        default=None,
         description="Viscosity index / índice de viscosidad (VI)",
     )
     punto_flama: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Flash point / punto de inflamación o de flama, en °C "
             "(puede venir con °F entre paréntesis)"
         ),
     )
     punto_congelamiento: ValorExtraido | None = Field(
-        default=None,
         description="Pour point / punto de fluidez o de congelamiento, en °C",
     )
     peso_especifico: ValorExtraido | None = Field(
-        default=None,
         description="Specific gravity / peso específico o densidad relativa (puede venir como 'density')",
     )
     grado_nlgi: ValorExtraido | None = Field(
-        default=None,
         description="NLGI grade / grado NLGI de consistencia (000, 00, 0, 1, 2, 3...)",
     )
     penetracion: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Worked penetration / penetración trabajada (60 golpes) a 25 °C, en "
             "0.1 mm. No uses la penetración sin trabajar ni la medida tras "
@@ -119,7 +107,6 @@ class Producto(BaseModel):
         ),
     )
     estabilidad_mecanica: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Mechanical / roll / shear stability / estabilidad mecánica: cambio de "
             "penetración tras trabajo prolongado, en %. Solo si la ficha reporta "
@@ -127,55 +114,49 @@ class Producto(BaseModel):
         ),
     )
     viscosidad_aceite_base_40c: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Base oil viscosity / viscosidad del aceite base a 40 °C, en cSt o "
-            "mm²/s. En grasas, la viscosidad cinemática a 40 °C reportada va aquí"
+            "mm²/s. Si el producto es una grasa, CUALQUIER viscosidad cinemática "
+            "a 40 °C que reporte la ficha va aquí, aunque no diga 'aceite base' "
+            "(p. ej. 'Viscosidad, Cinemática cSt a 40°C')"
         ),
     )
     punto_gota: ValorExtraido | None = Field(
-        default=None,
         description="Dropping point / punto de goteo o de gota, en °C",
     )
     lavado_agua: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Water washout / resistencia al lavado por agua (ASTM D1264), en % de "
-            "pérdida. NO uses water spray-off (ASTM D4049): es otra prueba"
+            "pérdida. NO uses 'agua pulverizada', 'water spray-off' ni la prueba "
+            "ASTM D4049: son otra prueba. Si la ficha solo reporta esas, deja "
+            "este campo en null"
         ),
     )
     factor_velocidad: ValorExtraido | None = Field(
-        default=None,
         description="Speed factor / factor de velocidad (n·dm o DN)",
     )
     desgaste_4bolas: ValorExtraido | None = Field(
-        default=None,
         description="Four ball wear scar / huella o cicatriz de desgaste en la prueba de cuatro bolas, en mm",
     )
     soldadura_4bolas: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Four ball weld point / weld load / punto o carga de soldadura en la "
             "prueba de cuatro bolas (en kg, kgf o N)"
         ),
     )
     carga_timken: ValorExtraido | None = Field(
-        default=None,
         description="Timken OK load / carga Timken OK, en lb",
     )
     corrosion_cobre: ValorExtraido | None = Field(
-        default=None,
         description="Copper corrosion / corrosión al cobre (p. ej. 1a, 1b)",
     )
     registro_nsf: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Registro NSF (H1, H2, HT1...) o indicación de grado alimenticio / "
             "food grade. Si la ficha no lo menciona, déjalo vacío"
         ),
     )
     temp_servicio_min: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Operating / service temperature mínima / temperatura de operación o "
             "servicio mínima, en °C. Si viene como rango ('-20 to 160 °C'), "
@@ -183,7 +164,6 @@ class Producto(BaseModel):
         ),
     )
     temp_servicio_max: ValorExtraido | None = Field(
-        default=None,
         description=(
             "Operating / service temperature máxima / temperatura de operación o "
             "servicio máxima, en °C. Si viene como rango ('-20 to 160 °C'), "
@@ -191,7 +171,6 @@ class Producto(BaseModel):
         ),
     )
     color: ValorExtraido | None = Field(
-        default=None,
         description="Color / apariencia del producto",
     )
 
@@ -201,7 +180,6 @@ class Ficha(BaseModel):
     """Todo lo que se extrae de un PDF: la marca y sus productos."""
 
     marca: str | None = Field(
-        default=None,
         description="Marca o fabricante del producto",
     )
     productos: list[Producto] = Field(
