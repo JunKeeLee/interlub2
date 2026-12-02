@@ -1,0 +1,5 @@
+outs:
+- md5: a5fe378ffcaea30dedbff523b9638c38
+  size: 2681
+  hash: md5
+  path: competencia_extraida.csv.age
