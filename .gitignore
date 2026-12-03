@@ -52,3 +52,11 @@ Thumbs.db
 ## sí deben trackearse con DVC
 !data/raw/*.age
 !data/processed/*.age
+
+## Competencia: originales sin encriptar NUNCA a Git (solo los .age vía DVC)
+data/raw/competencia/**/*.pdf
+data/raw/competencia/**/*.csv
+
+## Competencia procesada: nunca a Git (solo vía DVC)
+data/processed/competencia/**/*.csv
+data/processed/competencia/**/*.json

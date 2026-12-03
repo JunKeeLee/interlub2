@@ -1,0 +1,5 @@
+outs:
+- md5: eb31689b4c88fcd4c8e3d28b76aedbbc
+  size: 26798
+  hash: md5
+  path: especificaciones_formato_largo.csv.age

@@ -1,0 +1,5 @@
+outs:
+- md5: e6fff5d7a4d497ea575fa590282f7ce8
+  size: 64197
+  hash: md5
+  path: productos_lubricantes.csv.age
