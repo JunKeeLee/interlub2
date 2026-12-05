@@ -1,0 +1,5 @@
+outs:
+- md5: 27196e415781366f9f714187c4b950b3
+  size: 66331
+  hash: md5
+  path: catalogo_lubricantes_limpio.csv.age

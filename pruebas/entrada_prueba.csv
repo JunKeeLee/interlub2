@@ -1,0 +1,3 @@
+﻿nombre_lubricante,Familia,Aceite_Base,Espesante,Grado_ISO_VG,Viscosidad_a_40°C_cSt,Viscosidad_a_100°C_cSt,Indice_de_Viscosidad,Punto_de_Flama_°C,Punto_de_Congelamiento_°C,Peso_Específico,Grado_NLGI_Consistencia,Penetración_de_Cono_a_25°C_0.1mm,Estabilidad_Mecánica_%,Viscosidad_del_Aceite_Base_a_40°C._cSt,Punto_de_Gota_°C,Resistencia_al_Lavado_por_Agua_a_80°C_%,Factor_de_Velocidad,Desgaste_Cuatro_Bolas_mm,Punto_de_Soldadura_Cuatro_Bolas_kgf,Carga_Timken_Ok_lb,Corrosión_al_Cobre,Registro_NSF,Temperatura_de_Servicio_°C_min,Temperatura_de_Servicio_°C_max,Color
+Producto_1,Grasa,Ester,Bentonita,,,,,,,,0.0,350 - 370,,2600,200,,,0.5,800,60,,,5.0,140.0,Negro
+Producto_3,Aceite,Semi-Sintetico,,,,,,210,-55.0,0.96,,,,,,,,,,,,,-10.0,150.0,Negro

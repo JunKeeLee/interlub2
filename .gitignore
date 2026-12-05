@@ -60,3 +60,6 @@ data/raw/competencia/**/*.csv
 ## Competencia procesada: nunca a Git (solo vía DVC)
 data/processed/competencia/**/*.csv
 data/processed/competencia/**/*.json
+
+## Catálogo de Interlub (confidencial): nunca a Git, solo el .age vía DVC
+data/processed/interlub/**/*.csv
